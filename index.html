@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסע מ-A ל-B</title>
+<meta name="claude:search" content="דף נחיתה בסגנון ספר קומיקס בעברית: משחק אבחון עסקי בהנחיית ימי (YME), רובוט בכחול וזהב, תחת הכותרת גם לבעל/ת עסק מותר לשחק קצת. נייר קרם, פאנלים עם קווי מתאר, בועות דיבור ופיצוצי כוכב. שאלות אמריקאיות בקליקים בשמונה תחנות, מוזיקת רקע, ובסוף שריקת סיום, גביע, קונפטי ושטרות נופלים וציון עם מפת חוזקות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, encouraging — a Saturday-morning comic book about your business. IDEA: a Hebrew comic book; every screen is a panel, YME talks in speech bubbles.
+   PICTURE: YME the robot in comic panels with bold outlines, halftone dots and starburst "!" badges. COLOUR/TYPE: cream paper, navy ink, gold, warm coral + orange; Karantina headlines, Fredoka text. One palette in both themes (comic paper).
+   LAYOUT: landing (hero panel, how-it-works strip, 8 station tiles, start panel) → game panel → results panel. */
+:root{color-scheme:light;--paper:#fbf1dc;--card:#fffaf0;--ink:#14244a;--gold:#f0b429;--coral:#ec6a4c;--orange:#f7923a;--sky:#bfe0f2;--mint:#bfe7c9;--muted:#4a5878}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper) radial-gradient(rgba(20,36,74,.09) 1.3px,transparent 1.6px) 0 0/14px 14px;color:var(--ink);font:18px/1.6 Fredoka,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Karantina,Fredoka,sans-serif;font-weight:700;line-height:1;text-wrap:balance;margin:0;letter-spacing:.5px}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px) 90px}
+.panel{background:var(--card);border:4px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);padding:clamp(18px,3.4vw,34px);position:relative}
+.btn{font:700 20px Fredoka,sans-serif;min-height:56px;padding:0 30px;border-radius:999px;border:4px solid var(--ink);background:var(--gold);color:var(--ink);box-shadow:5px 5px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--card)}.btn.coral{background:var(--coral);color:#fff}
+:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.burst{position:absolute;display:grid;place-items:center;text-align:center;font:700 17px/1.1 Fredoka,sans-serif;color:var(--ink);background:var(--gold);clip-path:polygon(50% 0%,61% 15%,79% 7%,78% 26%,98% 30%,85% 45%,100% 60%,80% 66%,86% 86%,66% 82%,55% 100%,45% 83%,25% 92%,25% 72%,3% 68%,16% 52%,0% 35%,21% 30%,19% 10%,38% 17%);padding:24px}
+.say{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:12px 18px;font-weight:500}
+.say::after{content:"";position:absolute;inset-inline-start:-13px;bottom:18px;width:20px;height:20px;background:#fff;border-inline-start:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) skew(10deg,10deg)}
+.yme svg{width:100%;height:auto;display:block;overflow:visible}.yme .fl{animation:fl 3s ease-in-out infinite}.yme .ey{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}
+@keyframes fl{50%{transform:translateY(-5px)}}@keyframes bl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.hide{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:22px}
+.logo{font:700 18px Fredoka,sans-serif;background:var(--ink);color:var(--paper);padding:6px 16px;border-radius:999px;transform:rotate(-1.5deg)}
+.logo b{color:var(--gold)}
+.top span{font-weight:600;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--sky);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 25% 60%,rgba(255,255,255,.45) 0 8deg,transparent 8deg 20deg);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(50px,8.4vw,92px);color:var(--ink);text-shadow:4px 4px 0 #fff}.kick{display:inline-block;background:var(--ink);color:var(--gold);font-weight:700;border-radius:999px;padding:2px 14px;margin-bottom:10px;transform:rotate(-2deg)}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p.sub{font-size:clamp(19px,2.4vw,23px);font-weight:600;margin:10px 0 20px}
+.stage{position:relative;display:grid;justify-items:center;gap:6px;padding-top:10px}
+.stage .say{max-width:290px;margin-inline-start:30px;font-size:17px}
+.stage .say::after{inset-inline-start:auto;inset-inline-end:60px;bottom:-13px;transform:rotate(-45deg) skew(10deg,10deg)}
+.stage .yme{width:min(230px,60vw)}
+.hero .burst{width:118px;height:118px;top:-6px;inset-inline-start:-6px;transform:rotate(-12deg);z-index:2}
+.soap{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.9);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.15) 45%,rgba(240,180,41,.18));animation:up 7s ease-in-out infinite}
+@keyframes up{50%{transform:translateY(-14px)}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center}.hero .stage{grid-row:1}.stage .say{margin:0}}
+</style>
+<main class="wrap">
+<header class="top"><div class="logo">יחיאל זלוטניק · <b>A to B</b> ליווי עסקי</div><span>מחברים בין העסק לבעל העסק</span></header>
+
+<div id="landing">
+<section class="panel hero" aria-labelledby="h1">
+  <div>
+    <span class="kick">מסע מ-A ל-B</span>
+    <h1 id="h1">גם לבעל/ת עסק <em>מותר לשחק קצת!</em></h1>
+    <p class="sub">קח/י 5 דקות חופש מהעסק… כדי לשחק עליו. בקליקים, בלי טפסים, ובסוף תגלה/י איפה העסק שלך עומד היום.</p>
+    <a class="btn coral" href="#play">יאללה, מתחילים!</a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <span class="soap" style="width:46px;height:46px;top:8%;inset-inline-end:4%"></span><span class="soap" style="width:26px;height:26px;top:40%;inset-inline-end:0;animation-delay:-2s"></span><span class="soap" style="width:34px;height:34px;bottom:10%;inset-inline-start:2%;animation-delay:-4s"></span>
+    <div class="say">היי! אני <b>ימי (YME)</b>. אני שואל, את/ה רק לוחץ/ת. בלי ציונים של בית ספר, מבטיח!</div>
+    <div class="yme" id="heroYme"></div>
+  </div>
+  <div class="burst" aria-hidden="true">רק 5<br>דקות!</div>
+</section>
+
+<style>
+h2.title{font-size:clamp(44px,7vw,64px);margin:44px 0 18px;text-align:center}
+h2.title span{background:var(--gold);padding:0 14px;border:3px solid var(--ink);border-radius:10px;display:inline-block;transform:rotate(-1.5deg);box-shadow:4px 4px 0 var(--ink)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.how .panel{padding:20px;text-align:center}
+.how .panel:nth-child(1){transform:rotate(-1deg);background:#fff3d6}.how .panel:nth-child(2){transform:rotate(.8deg);background:#ffe4da}.how .panel:nth-child(3){transform:rotate(-.6deg);background:#e2f3e6}
+.how .n{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;border:3px solid var(--ink);background:var(--card);display:grid;place-items:center;font:700 34px Karantina,sans-serif}
+.how h3{font-size:32px;margin-bottom:6px}.how p{margin:0;font-size:17px}
+.stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.stations li{background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:14px 12px;font-weight:600;display:flex;align-items:center;gap:10px}
+.stations li b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);display:grid;place-items:center;font:700 26px Karantina,sans-serif}
+.stations li:nth-child(3n+2) b{background:var(--orange)}.stations li:nth-child(3n) b{background:var(--sky)}
+@media(max-width:760px){.how{grid-template-columns:1fr}.stations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<h2 class="title"><span>איך זה עובד?</span></h2>
+<div class="how">
+  <div class="panel"><div class="n">1</div><h3>עונים בקליקים</h3><p>שאלות קצרות מהיום-יום של העסק. לוחצים על התשובה הכי נכונה לך, וזהו.</p></div>
+  <div class="panel"><div class="n">2</div><h3>ימי מגיב</h3><p>אחרי כל תשובה ימי אומר לך משהו. בלי שיפוט, רק כדי שיהיה קליל.</p></div>
+  <div class="panel"><div class="n">3</div><h3>מקבלים מפה</h3><p>ציון, דירוג, מה כבר עובד אצלך ומאיפה הכי שווה להתחיל.</p></div>
+</div>
+<h2 class="title"><span>8 תחנות במסע</span></h2>
+<ul class="stations" id="chips"></ul>
+
+<style>
+.start{margin-top:44px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;background:#fff3d6}
+.start h2{font-size:clamp(40px,6vw,56px);margin-bottom:12px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.fields label{font-weight:600;font-size:16px;display:grid;gap:4px}
+.fields input{font:18px Fredoka,sans-serif;min-height:52px;padding:0 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.meta{font-size:15px;color:var(--muted);margin:14px 0 0}
+@media(max-width:700px){.start{grid-template-columns:1fr}.start .yme{width:120px;justify-self:center}}
+</style>
+<section class="panel start" id="play" aria-labelledby="h2s">
+  <div class="yme" id="startYme" aria-hidden="true"></div>
+  <div>
+    <h2 id="h2s">מוכן/ה לצאת לדרך?</h2>
+    <div class="fields">
+      <label>איך קוראים לך? (לא חובה)<input id="nm" autocomplete="off"></label>
+      <label>מה העסק שלך? (לא חובה)<input id="biz" autocomplete="off"></label>
+    </div>
+    <div class="acts"><button class="btn coral" id="start">מתחילים את המסע!</button></div>
+    <p class="meta">שום דבר לא נשמר ולא נשלח. התוצאה מגיעה אליי רק אם תבחר/י בסוף לשלוח אותה.</p>
+  </div>
+</section>
+</div>
+
+<style>
+.prog{display:flex;gap:6px;margin-bottom:10px}
+.prog i{flex:1;height:14px;border:3px solid var(--ink);border-radius:8px;background:var(--card);overflow:hidden}
+.prog i b{display:block;height:100%;background:var(--gold);transition:width .35s}
+.where{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600;margin-bottom:16px}
+.where .tag{background:var(--ink);color:var(--paper);border-radius:999px;padding:2px 14px}
+.host{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:end;margin-bottom:20px}
+.host .say{margin-bottom:30px;font-size:18px;min-height:56px}
+.q h2{font-size:clamp(38px,6vw,54px);margin-bottom:18px}
+.opts{display:grid;gap:12px}
+.opt{font:500 18px Fredoka,sans-serif;text-align:start;min-height:62px;padding:12px 16px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;display:flex;align-items:center;gap:12px;transition:transform .12s,box-shadow .12s,background .12s}
+.opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:#fff8e6}
+.opt .l{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font:700 22px Karantina,sans-serif;background:var(--sky)}
+.opt.on{background:var(--gold)}.opt.on .l{background:#fff}
+.opts.lock{pointer-events:none}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.link{background:none;border:0;color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+.stop{text-align:center;position:relative;padding-top:20px}
+.stop .boom{position:relative;width:260px;height:190px;margin:0 auto}
+.stop .boom .burst{inset:0;background:var(--gold);font:700 46px/1 Karantina,sans-serif;padding:40px;animation:pop .45s ease-out}
+.stop .yme{width:130px;margin:-20px auto 6px;position:relative}
+.stop h2{font-size:clamp(38px,6vw,52px);margin-bottom:10px}
+.stop p{font-size:19px;margin:0 auto 22px;max-width:520px}
+@keyframes pop{from{transform:scale(.4) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+#game.out{animation:pout .3s ease-in forwards}#game.in,#result.in{animation:pin .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pout{to{transform:translateX(-80px) rotate(-4deg) scale(.94);opacity:0}}
+@keyframes pin{from{transform:translateX(80px) rotate(4deg) scale(.9);opacity:0}}
+.opt{position:relative}
+.pow{position:absolute;inset-inline-end:-10px;top:-40px;width:84px;height:64px;padding:10px!important;font:700 26px/1 Karantina,sans-serif!important;background:var(--coral)!important;color:#fff!important;transform:rotate(8deg);animation:pop .35s ease-out;z-index:3}
+.yme.hop svg{animation:hop .55s ease-out}
+@keyframes hop{30%{transform:translateY(-16px) rotate(-7deg)}65%{transform:translateY(0) rotate(5deg)}}
+.lines{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(20,36,74,.13) 0 2deg,transparent 2deg 9deg)}
+.lines.go{animation:zip .55s ease-out}
+@keyframes zip{20%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+.snd{position:fixed;bottom:14px;right:14px;z-index:30;font:700 16px Fredoka,sans-serif;min-height:48px;padding:0 18px;border:3px solid var(--ink);border-radius:999px;background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.snd[aria-pressed=false]{background:var(--card)}
+.chipset{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:600 17px Fredoka,sans-serif;min-height:50px;padding:6px 18px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold)}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.multi-go{margin-top:16px}
+.party{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(251,241,220,.95) radial-gradient(rgba(20,36,74,.09) 1.3px,transparent 1.6px) 0 0/14px 14px;overflow:hidden}
+.party .panel{max-width:560px;width:100%;text-align:center;animation:pin .6s cubic-bezier(.2,1.5,.4,1)}
+.party .boomt{display:inline-block;background:var(--coral);color:#fff;border:4px solid var(--ink);border-radius:14px;padding:4px 20px;font:700 clamp(44px,8vw,64px)/1 Karantina,sans-serif;transform:rotate(-4deg);box-shadow:5px 5px 0 var(--ink);animation:pop .5s ease-out}
+.party .duo{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:14px 0 6px}
+.party .trophy{width:min(170px,40vw);animation:tro 1s cubic-bezier(.2,1.6,.4,1)}
+.party .yme{width:min(110px,26vw)}
+.party h2{font-size:clamp(36px,6vw,50px);margin:6px 0 8px}
+.party p{margin:0 0 18px;font-size:18px}
+@keyframes tro{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.12) rotate(6deg)}100%{transform:none}}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.pc{position:absolute;top:-60px;animation:fall var(--t) linear var(--d) 1 forwards}
+@keyframes fall{to{transform:translate(var(--dx),115vh) rotate(var(--r))}}
+.pc.bill{width:54px;height:28px;background:#7cc68a;border:2.5px solid var(--ink);border-radius:4px;display:grid;place-items:center;font:700 15px Fredoka,sans-serif;color:var(--ink)}
+.pc.bill::before{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(20,36,74,.5);border-radius:2px}
+.pc.coin{width:28px;height:28px;border-radius:50%;background:var(--gold);border:2.5px solid var(--ink);box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.pc.star{width:30px;height:30px;background:var(--orange);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.pc.conf{width:10px;height:16px;border-radius:2px}
+.pc.bub{width:30px;height:30px;border-radius:50%;border:2.5px solid rgba(255,255,255,.95);background:radial-gradient(circle at 30% 30%,#fff,rgba(191,224,242,.35) 50%,rgba(240,180,41,.2))}
+@media (prefers-reduced-motion:reduce){.fx{display:none}}
+@media(max-width:600px){.host{grid-template-columns:84px minmax(0,1fr)}.q h2{font-size:36px}}
+</style>
+<section id="game" class="panel hide" aria-label="המשחק">
+  <div class="prog" id="bar" aria-hidden="true"></div>
+  <div class="where"><span class="tag">תחנה <span id="stN"></span> מתוך 8: <span id="stName"></span></span><span id="qN"></span></div>
+  <div class="q" id="qBox">
+    <div class="host"><div class="yme" id="gYme" aria-hidden="true"></div><div class="say" id="lead" aria-live="polite"></div></div>
+    <h2 id="qText" tabindex="-1"></h2>
+    <div class="opts" id="opts" role="group" aria-labelledby="qText"></div>
+    <div class="nav"><button class="link" id="back">→ חזרה</button><button class="link" id="restart1">להתחיל מחדש</button></div>
+  </div>
+  <div class="stop hide" id="stopBox">
+    <div class="boom" aria-hidden="true"><div class="burst" id="boomTxt">יש!</div></div>
+    <div class="yme" id="sYme" aria-hidden="true"></div>
+    <h2 id="stopTitle" tabindex="-1"></h2>
+    <p id="stopSub"></p>
+    <button class="btn" id="next">לתחנה הבאה</button>
+  </div>
+</section>
+
+<style>
+#result>.panel{margin-bottom:24px}
+.res-top{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:center;background:var(--sky)}
+.score{position:relative;width:220px;height:220px}
+.score .burst{inset:0;font:700 76px/0.9 Karantina,sans-serif;padding:40px;transform:rotate(-6deg)}
+.score small{display:block;font:600 16px Fredoka,sans-serif}
+.lvl{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:2px 14px;font-weight:600}
+.res-top h2{font-size:clamp(44px,7vw,64px);margin:8px 0 10px}
+.res-top p{margin:0;font-size:18px}
+.res-say{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:end;margin-bottom:24px}
+.res-say .say{margin-bottom:30px}
+h3.sec{font-size:42px;margin-bottom:14px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:12px;align-items:center;font-weight:600}
+.row .t{height:24px;border:3px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}
+.row .t b{display:block;height:100%;transition:width .9s ease-out;background-image:radial-gradient(rgba(20,36,74,.18) 1.2px,transparent 1.5px);background-size:7px 7px}
+.row span:last-child{text-align:left;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cols .panel:first-child{background:#e2f3e6;transform:rotate(-.6deg)}.cols .panel:last-child{background:#ffe4da;transform:rotate(.6deg)}
+.cols h3{font-size:36px;margin-bottom:10px}
+.cols ul{margin:0;padding-inline-start:20px}.cols li{margin-bottom:10px}.cols li b{display:block}
+.cta{background:var(--ink)!important;color:var(--paper);box-shadow:7px 7px 0 var(--gold)!important}
+.cta h3{font-size:46px;color:var(--gold);margin-bottom:8px}
+.cta p{margin:0 0 18px}
+.cta .acts{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{border-color:var(--paper);box-shadow:4px 4px 0 var(--paper)}
+.foot{text-align:center;font-weight:600;color:var(--muted)}
+@media(max-width:700px){.res-top{grid-template-columns:1fr;justify-items:center;text-align:center}.score{width:190px;height:190px}.cols{grid-template-columns:1fr}.row{grid-template-columns:100px minmax(0,1fr) 50px;font-size:15px}.res-say{grid-template-columns:84px minmax(0,1fr)}}
+</style>
+<section id="result" class="hide" aria-label="התוצאה שלך">
+  <div class="res-say"><div class="yme" id="rYme" aria-hidden="true"></div><div class="say" id="rBub"></div></div>
+  <div class="panel res-top">
+    <div class="score"><div class="burst"><div><span id="score">0</span><small>מתוך 100</small></div></div></div>
+    <div><span class="lvl" id="lvlN"></span><h2 id="lvlT" tabindex="-1"></h2><p id="lvlD"></p></div>
+  </div>
+  <div class="panel"><h3 class="sec">המפה שלך לפי תחנות</h3><div class="rows" id="rows"></div></div>
+  <div class="cols">
+    <div class="panel"><h3>מה כבר עובד אצלך</h3><ul id="strong"></ul></div>
+    <div class="panel"><h3>מאיפה הכי שווה להתחיל</h3><ul id="weak"></ul></div>
+  </div>
+  <div class="panel cta" style="margin-top:24px">
+    <h3>רוצה לעבור מ-A ל-B?</h3>
+    <p>שלח/י לי את התוצאה בוואטסאפ, ונקבע שיחה קצרה כדי לראות מה הצעד הראשון הנכון לעסק שלך.</p>
+    <div class="acts">
+      <a class="btn" id="waMe" target="_blank" rel="noopener">שלח/י לי את התוצאה בוואטסאפ</a>
+      <a class="btn alt" id="waShare" target="_blank" rel="noopener">שתף/י את המשחק עם חבר/ה</a>
+      <button class="btn alt" id="copy">העתק את התוצאה</button>
+    </div>
+  </div>
+  <p class="foot">יחיאל זלוטניק · וואטסאפ 055-941-9153 · yz0559419153@gmail.com · <button class="link" id="restart2">לשחק שוב</button></p>
+</section>
+<div class="lines" id="lines" aria-hidden="true"></div>
+<div class="party hide" id="party" role="dialog" aria-modal="true" aria-labelledby="partyT">
+  <div class="panel">
+    <div class="boomt" aria-hidden="true">בום!</div>
+    <div class="duo" aria-hidden="true">
+      <svg class="trophy" viewBox="0 0 160 190"><g stroke="#14244a" stroke-width="4" stroke-linejoin="round"><path d="M40 36 H16 Q6 36 9 56 Q14 82 46 90" fill="none" stroke-width="12"/><path d="M40 36 H16 Q6 36 9 56 Q14 82 46 90" fill="none" stroke="#f0b429" stroke-width="5"/><path d="M120 36 H144 Q154 36 151 56 Q146 82 114 90" fill="none" stroke-width="12"/><path d="M120 36 H144 Q154 36 151 56 Q146 82 114 90" fill="none" stroke="#f0b429" stroke-width="5"/><path d="M36 20 H124 V58 Q124 104 80 112 Q36 104 36 58 Z" fill="#f0b429"/><path d="M50 32 V62 Q52 86 68 96" stroke="#fff4c8" stroke-width="7" fill="none" stroke-linecap="round"/><polygon points="80,42 86,56 101,56 89,65 93,80 80,71 67,80 71,65 59,56 74,56" fill="#ec6a4c" stroke-width="3"/><rect x="69" y="110" width="22" height="22" fill="#f0b429"/><rect x="46" y="130" width="68" height="16" rx="4" fill="#f0b429"/><rect x="34" y="146" width="92" height="34" rx="7" fill="#1d3570"/><text x="80" y="170" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="18" fill="#f0b429" stroke="none" direction="ltr">A → B</text></g></svg>
+      <div class="yme" id="pYme"></div>
+    </div>
+    <h2 id="partyT">סיימת את המסע!</h2>
+    <p id="partyP"></p>
+    <button class="btn coral" id="toRes">לתוצאה שלי!</button>
+  </div>
+</div>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<button class="snd hide" id="snd" aria-pressed="true">♪ מוזיקה: פועלת</button>
+<p class="foot" id="landFoot">יחיאל זלוטניק · ליווי עסקי A to B · וואטסאפ 055-941-9153</p>
+</main>
+
+<script>
+{
+const PHONE='972559419153';
+const SHARE_URL='';
+const yme=m=>{
+  const mouth={smile:'<path d="M49 63 Q60 72 71 63" stroke="#14244a" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+    wow:'<ellipse cx="60" cy="65" rx="5" ry="6" fill="#14244a"/>',
+    think:'<path d="M51 66 Q56 62 61 65 T70 63" stroke="#14244a" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+    cheer:'<path d="M47 61 Q60 78 73 61 Z" fill="#14244a"/><path d="M53 68 Q60 73 67 68" fill="#ec6a4c"/>'}[m];
+  const up=m==='cheer',arm=up?'M90 102 Q108 92 108 76':'M90 102 Q104 110 104 124';
+  return `<svg viewBox="0 0 120 150" role="img" aria-label="ימי, הרובוט המדריך"><ellipse cx="60" cy="146" rx="32" ry="4" fill="#14244a" opacity=".2"/><g class="fl" stroke-linejoin="round">
+  <line x1="60" y1="10" x2="60" y2="24" stroke="#14244a" stroke-width="7"/><line x1="60" y1="10" x2="60" y2="24" stroke="#f0b429" stroke-width="3"/><circle cx="60" cy="9" r="7" fill="#f0b429" stroke="#14244a" stroke-width="3"/>
+  <rect x="8" y="44" width="12" height="22" rx="4" fill="#f0b429" stroke="#14244a" stroke-width="3"/><rect x="100" y="44" width="12" height="22" rx="4" fill="#f0b429" stroke="#14244a" stroke-width="3"/>
+  <rect x="18" y="23" width="84" height="64" rx="24" fill="#1d3570" stroke="#14244a" stroke-width="4"/><rect x="22" y="27" width="76" height="56" rx="20" fill="none" stroke="#f0b429" stroke-width="2.5"/>
+  <rect x="29" y="34" width="62" height="42" rx="14" fill="#e7f0ff" stroke="#14244a" stroke-width="2.5"/><path d="M33 41 Q41 36 52 36" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse class="ey" cx="47" cy="51" rx="5" ry="${m==='wow'?8:7}" fill="#14244a"/><ellipse class="ey" cx="73" cy="51" rx="5" ry="${m==='wow'?8:7}" fill="#14244a"/>
+  <circle cx="45.5" cy="48" r="1.7" fill="#fff"/><circle cx="71.5" cy="48" r="1.7" fill="#fff"/>
+  <circle cx="38" cy="63" r="4" fill="#ec6a4c" opacity=".45"/><circle cx="82" cy="63" r="4" fill="#ec6a4c" opacity=".45"/>${mouth}
+  <rect x="51" y="86" width="18" height="8" fill="#f0b429" stroke="#14244a" stroke-width="3"/>
+  <path d="M30 102 Q16 110 16 124" stroke="#14244a" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M30 102 Q16 110 16 124" stroke="#1d3570" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="16" cy="127" r="7" fill="#f0b429" stroke="#14244a" stroke-width="3"/>
+  <path d="${arm}" stroke="#14244a" stroke-width="13" fill="none" stroke-linecap="round"/><path d="${arm}" stroke="#1d3570" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="${up?108:104}" cy="${up?73:127}" r="7" fill="#f0b429" stroke="#14244a" stroke-width="3"/>
+  <rect x="30" y="92" width="60" height="46" rx="16" fill="#1d3570" stroke="#14244a" stroke-width="4"/>
+  <rect x="39" y="103" width="42" height="21" rx="7" fill="#f0b429" stroke="#14244a" stroke-width="2.5"/><text x="60" y="119" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="14" fill="#14244a" stroke="none">YME</text>
+  </g></svg>`};
+
+const CHANNELS=['סטטוס בוואטסאפ','קבוצות וואטסאפ','פייסבוק','אינסטגרם','טיקטוק','גוגל (פרופיל עסק או מודעות)','אתר','עיתון או מקומון','פליירים ושלטים','רק מפה לאוזן'];
+const CATS=[
+{n:'היומן שלך',tip:'להכניס הכול ליומן בטלפון עם תזכורות, ולשריין שעה קבועה בשבוע לעבודה על העסק.',qs:[
+['נתחיל בקלילות.','בוקר רגיל. איך את/ה יודע/ת מה יש לך היום?',['זוכר/ת בראש, ומקווה שלא שכחתי כלום','גולל/ת בוואטסאפ ומחפש/ת מה סיכמתי עם מי','כתוב לי במחברת או בפתקים','הכול ביומן בטלפון, עם תזכורות']],
+['קורה לכולם, באמת.','כמה פעמים בחודש האחרון שכחת לחזור ללקוח או שכחת פגישה?',['שלוש פעמים ומעלה, וזה כבר עלה לי בלקוח','פעם או פעמיים','כמעט אף פעם','אף פעם, הכול רשום ומתוזכר']],
+['שאלה של בעלי עסקים ותיקים:','יש לך זמן קבוע בשבוע לעבוד על העסק, ולא רק בתוכו?',['מה זה זמן? אני רץ/ה כל היום','כשיש חור ביומן','מנסה פעם בשבוע, לא תמיד מצליח/ה','כן, יש שעה קבועה ביומן ואני שומר/ת עליה']]]},
+{n:'הלקוחות שלך',tip:'לרכז את כל הלקוחות במקום אחד, ובהמשך לעבור למערכת CRM שמחזיקה היסטוריה ומעקב.',qs:[
+['עכשיו לדבר הכי חשוב בעסק: הלקוחות.','איפה רשומים הלקוחות שלך?',['בוואטסאפ, בטלפון או במחברת, כל דבר במקום אחר','חלק בקובץ וחלק בטלפון','הכול בקובץ אחד, אקסל או גוגל שיטס','במערכת CRM, עם היסטוריה ומעקב']],
+['דמיינ/י את זה:','לקוח מלפני שנה מתקשר. את/ה יודע/ת מה עשית לו ובכמה?',['אין סיכוי, אצטרך לשאול אותו','אחפש בוואטסאפ, אולי אמצא','אמצא בקובץ, ייקח כמה דקות','בשניות, הכול בכרטיס הלקוח']],
+['שאלה טיפה טכנית, אבל חשובה:','לקוחות, הצעות מחיר וחשבוניות: הכול מחובר אצלך במקום אחד?',['כל דבר במקום אחר, ואני מחבר/ת בראש','תוכנה לחשבוניות, וכל השאר בוואטסאפ','קובץ לקוחות ותוכנת חשבוניות, כל אחד לחוד','מערכת אחת שמחברת הכול (CRM או ERP)']]]},
+{n:'הצעות מחיר',tip:'שיטת תמחור קבועה ותבנית אחת להצעת מחיר (פירוט, תוקף, תנאי תשלום), ומעקב קבוע אחרי כל הצעה.',qs:[
+['הגענו לרגע האמת.','לקוח שולח לך בוואטסאפ: "כמה זה עולה?". מה את/ה עושה?',['זורק/ת מספר בערך, לפי התחושה','אומר/ת "אחזור אליך", ואז מחשב/ת בראש','שולח/ת מחיר בהודעה כתובה','שולח/ת הצעת מחיר מסודרת: פירוט, תוקף ותנאי תשלום']],
+['בלי לשפוט, רק בינינו:','כשאת/ה מתמחר/ת עבודה, יש לך שיטה קבועה (מחירון או נוסחה)?',['לא, כל פעם אני מנחש/ת מחדש','יש מספרים בראש, משתנים לפי הלקוח','יש שיטה, אבל אני לא תמיד צמוד/ה אליה','יש מחירון או נוסחה כתובים, ואני עובד/ת לפיהם']],
+['והקלאסיקה:','שלחת הצעת מחיר והלקוח נעלם. מה עכשיו?',['מחכה, לא נעים לי להציק','חוזר/ת אליו לפעמים, כשאני נזכר/ת','חוזר/ת אליו פעם אחת, ואם אין תשובה מוותר/ת','יש לי מעקב קבוע: חוזר/ת אחרי יומיים-שלושה, תמיד']]]},
+{n:'כסף בית ועסק',tip:'חשבון נפרד לעסק, ומשכורת קבועה לבית באותו תאריך כל חודש.',qs:[
+['עכשיו נדבר על כסף. אף אחד לא שומע, מבטיח.','הכסף של הבית והכסף של העסק אצלך:',['הכול באותו חשבון ובאותו כרטיס','יש חשבון לעסק, אבל משלם/ת ממנו גם דברים לבית','חשבונות נפרדים, אבל לפעמים זה מתערבב','נפרד לגמרי, כל שקל במקום שלו']],
+['שאלה שהרבה בעלי עסקים לא יודעים לענות עליה:','את/ה יודע/ת כמה את/ה באמת מרוויח/ה בחודש, אחרי כל ההוצאות?',['אין לי מושג','בערך, לפי מה שנשאר בחשבון','יודע/ת רק כשרואה החשבון מסכם','יודע/ת בדיוק, כל חודש']],
+['והכי חשוב:','את/ה מושך/ת לעצמך משכורת מהעסק לבית?',['לא, לוקח/ת כסף כשצריך','מושך/ת, אבל כל חודש סכום אחר','סכום קבוע, אבל לא כל חודש מצליח/ה','משכורת קבועה, באותו תאריך, כל חודש']]]},
+{n:'תזרים וגבייה',tip:'תזרים פשוט לשלושה חודשים קדימה, תהליך גבייה ברור, ולשים כל חודש קצת בצד.',qs:[
+['סוף החודש מתקרב...','את/ה יודע/ת אם יהיה מספיק כסף לכל התשלומים?',['מגלה כשהבנק מתקשר','יש לי תחושה, לא בטוח/ה','בודק/ת בחשבון לקראת הסוף','יש לי תזרים, ואני יודע/ת חודשים קדימה']],
+['קורה בכל עסק:','לקוח חייב לך כסף כבר חודש. מה את/ה עושה?',['לא נעים לי לבקש, אז מחכה','מזכיר/ה לו כשאני נזכר/ת','יש לי רשימת חובות ואני עוקב/ת','יש לי תהליך גבייה ברור: תזכורת, שיחה, ועצירת עבודה אם צריך']],
+['שאלה אחרונה בתחנה:','מגיע חודש חלש. יש לך כסף בצד?',['אין כלום בצד','קצת, לא מספיק לחודש','יש בערך לחודש אחד','יש כרית לכמה חודשים']]]},
+{n:'מוצר ומחיר',tip:'משפט אחד חד על מה שאת/ה עושה, חבילות מוגדרות, ובדיקת מחירים לפחות פעם בשנה.',qs:[
+['תן/י לי את המשפט שלך:','מישהו שואל "מה את/ה עושה?". מה יוצא לך מהפה?',['"הכול, מה שצריך"','הסבר ארוך, וכל פעם אחר','יש לי תשובה, אבל היא לא חדה','משפט אחד: למי אני עוזר/ת, במה, ומה התוצאה']],
+['בוא/י נציץ בסל:','מה את/ה מוכר/ת בפועל?',['כל עבודה נתפרת מאפס','כמה שירותים, בלי מבנה קבוע','חבילות מוגדרות','סולם מוצרים: מוצר כניסה, מוצר מרכזי ופרימיום']],
+['שאלה שהרבה מתחמקים ממנה:','מתי בפעם האחרונה העלית מחירים?',['אף פעם, אני חושש/ת להעלות','לפני יותר משנתיים','בשנה-שנתיים האחרונות','אני בודק/ת מחירים באופן קבוע ומעדכן/ת כשצריך']]]},
+{n:'איך את/ה מדבר/ת',tip:'מבנה קבוע לשיחה ראשונה (להקשיב, לשקף ורק אז להציע), לא לשבור מחיר, ולספור כמה שיחות נסגרות.',qs:[
+['הטלפון מצלצל, לקוח חדש.','איך נראית השיחה הראשונה?',['הוא שואל מחיר ואני עונה','אני מספר/ת על עצמי ועל מה שאני עושה','אני שואל/ת כמה שאלות ואז מציע/ה','מקשיב/ה, מבין/ה את הצורך, משקף/ת ורק אז מציע/ה']],
+['שאלה מהלב:','כשאת/ה מספר/ת על העסק שלך, איך את/ה מרגיש/ה?',['לא נוח, קשה לי "למכור"','תלוי ביום','בדרך כלל בטוח/ה','בטוח/ה וגאה, אני מאמין/ה במה שאני נותן/ת']],
+['רגע של אומץ:','לקוח אומר "יקר לי". מה את/ה עושה?',['מוריד/ה מחיר מיד','מתלבט/ת, ובסוף נותן/ת הנחה','מסביר/ה למה זה המחיר','שואל/ת מה חשוב לו, מראה את הערך ולא שובר/ת מחיר']],
+['ספירה קטנה:','את/ה יודע/ת כמה מהשיחות שלך נסגרות בעסקה?',['לא יודע/ת, או מעט מאוד','פחות מרבע','בערך שליש עד חצי','יותר מחצי, ואני יודע/ת את המספר המדויק']]]},
+{n:'שיווק ופרסום',tip:'לבחור 1-2 ערוצים שבהם הלקוחות שלך נמצאים, לפרסם בהם בקביעות, ולבדוק מאיפה מגיעות הפניות.',qs:[
+['תחנה אחרונה! בוא/י נדבר על פרסום.','ניסית פעם לפרסם את העסק?',['לא, אף פעם לא פרסמתי','ניסיתי פעם-פעמיים והפסקתי','מפרסם/ת מדי פעם, בעיקר כשאין עבודה','מפרסם/ת בקביעות, לפי תוכנית']],
+['עכשיו הכי מעניין:','איפה העסק שלך מתפרסם היום? אפשר לסמן כמה.','multi'],
+['בכנות, בלי להתבייש:','מה עוצר אותך מלפרסם את העסק?',['פחד ממה יגידו','לא יודע/ת מה לכתוב או איפה לפרסם','יש חשש, אבל אני מפרסם/ת בכל זאת','שום דבר, אני מפרסם/ת בקביעות']],
+['ולסיום:','איך העסק שלך נראה מבחוץ (פרופיל, לוגו, תמונות)?',['כמעט אין נראות, יודעים עליי מפה לאוזן','יודעים בערך מי אני, לא בטוח/ה שזה משדר מקצועיות','יש פרופיל ולוגו, אבל לא מעודכנים','נראות מקצועית ומעודכנת שמשדרת אמון']]]}
+];
+const REACT=[['תודה על הכנות! בדיוק פה מתחילים.','זה מה שהרבה בעלי עסקים עונים. ממשיכים!','אהבתי את הכנות. זה הצעד הראשון.'],['יש התחלה, וזה כבר משהו!','בסיס קיים, נבנה עליו.','צעד קטן, אבל בכיוון הנכון.'],['יפה! כמעט שם.','רואים שעשית פה עבודה!','טוב מאוד, עוד קצת ליטוש.'],['וואו, מסודר!','כל הכבוד, זה בדיוק ככה!','את/ה כבר קרוב/ה ל-B בזה!']];
+const MOOD=['think','smile','smile','cheer'],BOOM=['יש!','בום!','קדימה!','וואו!'],LET='אבגד';
+const LV=[
+[0,'נקודת A','העסק מנהל אותך','העסק עובד בזכות האנרגיה שלך, אבל כמעט הכול נשען עליך ועל הראש שלך. החדשות הטובות: כאן כל צעד קטן עושה הבדל גדול ומורגש.'],
+[35,'יוצאים לדרך','יש בסיס, חסר סדר','יש דברים שעובדים, אבל הרבה קורה "בערך". עם כמה כלים פשוטים ושגרה קבועה, העסק יכול להתחיל לעבוד בשבילך.'],
+[55,'באמצע המסע','העסק מתחיל לעבוד בשבילך','יש לך תשתית אמיתית. עכשיו השאלה היא לא "איך שורדים" אלא מה הצעד הבא: לחדד, למדוד ולצמוח בצורה מסודרת.'],
+[75,'קרוב ל-B','עסק מסודר עם מקום לצמיחה','רוב התחנות אצלך עובדות. מה שנשאר זה לחזק את התחנות החלשות, לפנות זמן ולהגדיל רווח.'],
+[90,'נקודת B','העסק עובד בשבילך','יש לך עסק מנוהל, מדוד וברור. מכאן זה עניין של אסטרטגיה וצמיחה, לא של כיבוי שריפות.']];
+const Q=[];CATS.forEach((c,ci)=>c.qs.forEach((q,qi)=>Q.push({ci,qi,l:q[0],t:q[1],a:q[2]})));
+const NQ=Q.length;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let ans=Array(NQ).fill(null),chan=[],i=0;
+const save=()=>{};
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+
+// ---- music & sounds (synthesised in the page) ----
+let AC=null,out=null,fxo=null,tmr=null,stp=0,nt=0,on=true;
+try{on=localStorage.getItem('a2bSnd')!=='off'}catch(e){}
+const hz=m=>440*2**((m-69)/12),E=60/108/2;
+const CH=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],ML=[0,1,2,1,2,0,1,2];
+function tone(f,t,d,type,v,dst){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(dst||out);o.start(t);o.stop(t+d+.05)}
+let nbuf=null;function noise(sec){const b=AC.createBuffer(1,Math.floor(AC.sampleRate*sec),AC.sampleRate),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;return b}
+function hat(t){if(!nbuf)nbuf=noise(.05);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=nbuf;g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(g).connect(out);s.start(t)}
+function sched(){while(nt<AC.currentTime+.15){const c=CH[Math.floor(stp/8)%4];tone(hz(c[ML[stp%8]]+12),nt,.22,'square',.035);if(stp%4===0)tone(hz(c[0]-12),nt,.5,'triangle',.11);if(stp%8===4)tone(hz(c[1]),nt,.4,'triangle',.05);if(stp%2)hat(nt);nt+=E;stp++}}
+function ensureAC(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=2400;out=AC.createGain();out.gain.value=.55;out.connect(f).connect(AC.destination);fxo=AC.createGain();fxo.gain.value=.9;fxo.connect(AC.destination)}AC.resume()}
+function audioOn(){try{ensureAC();out.gain.cancelScheduledValues(AC.currentTime);out.gain.setValueAtTime(.55,AC.currentTime);if(!tmr){nt=AC.currentTime+.05;tmr=setInterval(sched,30)}}catch(e){}}
+function audioOff(){clearInterval(tmr);tmr=null}
+function musicFade(sec){if(!AC||!tmr)return;const t=AC.currentTime;out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+sec);setTimeout(audioOff,sec*1000+100)}
+function whistleBlast(t,d){const o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),g=AC.createGain();o.type='sine';o.frequency.value=2850;l.type='square';l.frequency.value=34;lg.gain.value=170;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.02);g.gain.setValueAtTime(.16,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(fxo);o.start(t);l.start(t);o.stop(t+d+.02);l.stop(t+d+.02)}
+function crowd(t){const s=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noise(3.2);bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.5);g.gain.linearRampToValueAtTime(.16,t+1.6);g.gain.linearRampToValueAtTime(0,t+3.1);s.connect(bp).connect(g).connect(fxo);s.start(t)}
+function sfx(kind){if(!on||!AC)return;const t=AC.currentTime;
+  if(kind==='pick'){tone(880,t,.12,'sine',.14,fxo);tone(1320,t+.07,.14,'sine',.12,fxo)}
+  else if(kind==='whoosh'){const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(1200,t+.25);g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(fxo);o.start(t);o.stop(t+.32)}
+  else if(kind==='final'){whistleBlast(t+.1,.22);whistleBlast(t+.45,.22);whistleBlast(t+.85,1);crowd(t+1.2);[72,76,79,84,79,84].forEach((m,k)=>tone(hz(m),t+1.9+k*.13,k===5?.7:.2,'square',.06,fxo))}
+  else{[72,76,79,84].forEach((m,k)=>tone(hz(m),t+k*.09,.25,'square',.06,fxo))}}
+const sndBtn=$('snd');
+function paintSnd(){sndBtn.setAttribute('aria-pressed',on);sndBtn.textContent=on?'♪ מוזיקה: פועלת':'♪ מוזיקה: כבויה'}
+sndBtn.onclick=()=>{on=!on;try{localStorage.setItem('a2bSnd',on?'on':'off')}catch(e){}paintSnd();on?audioOn():audioOff()};
+function go(fn){const g=$('game'),ln=$('lines');sfx('whoosh');g.classList.remove('in');g.classList.add('out');ln.classList.remove('go');void ln.offsetWidth;ln.classList.add('go');setTimeout(()=>{fn();g.classList.remove('out');void g.offsetWidth;g.classList.add('in')},300)}
+
+// ---- falling confetti, coins and bills ----
+function rain(n){const fx=$('fx'),kinds=['bill','bill','coin','coin','star','conf','conf','conf','bub'],cols=['#ec6a4c','#f0b429','#f7923a','#bfe0f2','#14244a','#7cc68a'];let h='';
+  for(let k=0;k<n;k++){const kd=pick(kinds),x=Math.random()*100,t=(3+Math.random()*3).toFixed(2),d=(Math.random()*2.2).toFixed(2),dx=Math.round(Math.random()*160-80),r=Math.round(Math.random()*720-360);
+    h+=`<span class="pc ${kd}" style="left:${x}%;--t:${t}s;--d:${d}s;--dx:${dx}px;--r:${r}deg;${kd==='conf'?'background:'+pick(cols):''}">${kd==='bill'?'₪':''}</span>`}
+  fx.insertAdjacentHTML('beforeend',h);setTimeout(()=>{fx.innerHTML=''},9000)}
+
+$('heroYme').innerHTML=yme('cheer');$('startYme').innerHTML=yme('smile');$('pYme').innerHTML=yme('cheer');
+$('chips').innerHTML=CATS.map((c,k)=>`<li><b>${k+1}</b>${esc(c.n)}</li>`).join('');
+$('bar').innerHTML=CATS.map(()=>'<i><b style="width:0"></b></i>').join('');
+
+function show(id){$('snd').classList.toggle('hide',id!=='game');paintSnd();$('landing').classList.toggle('hide',id!=='landing');$('landFoot').classList.toggle('hide',id!=='landing');['game','result'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+function render(){
+  const q=Q[i],qs=CATS[q.ci].qs.length;$('qBox').classList.remove('hide');$('stopBox').classList.add('hide');
+  $('stN').textContent=q.ci+1;$('stName').textContent=CATS[q.ci].n;$('qN').textContent=`שאלה ${i+1} מתוך ${NQ}`;
+  [...$('bar').children].forEach((el,k)=>{let d=0;Q.forEach((x,j)=>{if(x.ci===k&&ans[j]!==null)d++});el.firstChild.style.width=(d/CATS[k].qs.length*100)+'%'});
+  $('gYme').innerHTML=yme(q.qi===0?'smile':'think');
+  const nm=$('nm').value.trim();
+  $('lead').textContent=(i===0&&nm?nm+', ':'')+q.l;
+  $('qText').textContent=q.t;
+  const box=$('opts');box.classList.remove('lock');
+  if(q.a==='multi'){
+    box.innerHTML=`<div class="chipset">${CHANNELS.map((c,k)=>`<button class="chip" data-c="${k}" aria-pressed="${chan.includes(k)}">${esc(c)}</button>`).join('')}</div><button class="btn multi-go" id="mgo">זהו, הלאה!</button>`;
+  }else{
+    box.innerHTML=shuffle([0,1,2,3]).map((v,k)=>`<button class="opt${ans[i]===v?' on':''}" data-v="${v}" aria-pressed="${ans[i]===v}"><span class="l" aria-hidden="true">${LET[k]}</span><span>${esc(q.a[v])}</span></button>`).join('');
+  }
+  $('back').style.visibility=i?'visible':'hidden';
+  $('qText').focus({preventScroll:true});
+}
+function answered(v,el){
+  ans[i]=v;save();$('opts').classList.add('lock');
+  $('gYme').innerHTML=yme(MOOD[v]);$('lead').textContent=pick(REACT[v]);
+  const yb=$('gYme');yb.classList.remove('hop');void yb.offsetWidth;yb.classList.add('hop');
+  if(el){const pw=document.createElement('span');pw.className='burst pow';pw.setAttribute('aria-hidden','true');pw.textContent=['אהה!','יש!','יפה!','וואו!'][v];el.appendChild(pw)}
+  sfx('pick');
+  setTimeout(()=>{
+    const q=Q[i];
+    if(i===NQ-1){finish();return}
+    if(Q[i+1].ci!==q.ci){go(()=>{stop(q.ci);sfx('win')});return}
+    go(()=>{i++;save();render()});
+  },1300);
+}
+$('opts').addEventListener('click',e=>{
+  const ch=e.target.closest('.chip');
+  if(ch){const k=+ch.dataset.c,only=CHANNELS.length-1;
+    if(chan.includes(k))chan=chan.filter(x=>x!==k);else chan=k===only?[only]:chan.filter(x=>x!==only).concat(k);
+    $('opts').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',chan.includes(+c.dataset.c)));save();return}
+  if(e.target.closest('#mgo')){const n=chan.filter(x=>x!==CHANNELS.length-1).length;answered(n===0?0:n===1?1:n<=3?2:3,e.target.closest('#mgo'));return}
+  const b=e.target.closest('.opt');if(!b)return;
+  [...$('opts').children].forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});
+  answered(+b.dataset.v,b);
+});
+const catScore=ci=>{let s=0;Q.forEach((q,k)=>{if(q.ci===ci)s+=ans[k]||0});return s/(CATS[ci].qs.length*3)};
+function stop(ci){
+  const p=catScore(ci);
+  $('qBox').classList.add('hide');$('stopBox').classList.remove('hide');
+  $('boomTxt').textContent=pick(BOOM);
+  $('sYme').innerHTML=yme(p>=.45?'cheer':'smile');
+  $('stopTitle').textContent=`תחנה ${ci+1} מתוך 8: ${CATS[ci].n} הושלמה!`;
+  $('stopSub').textContent=p>=.75?'ימי: התחנה הזאת אצלך מסודרת. כל הכבוד!':p>=.45?'ימי: יש פה בסיס, ויש גם מה לחזק. ממשיכים?':'ימי: זו תחנה ששווה לשים עליה עין. אבל את/ה פה, וזה כבר התחלה!';
+  $('next').textContent=ci===CATS.length-2?'לתחנה האחרונה!':'לתחנה הבאה';
+  [...$('bar').children][ci].firstChild.style.width='100%';
+  $('stopTitle').focus({preventScroll:true});
+}
+$('next').onclick=()=>go(()=>{i++;save();render()});
+$('back').onclick=()=>{if(i>0)go(()=>{i--;render()})};
+function reset(){ans=Array(NQ).fill(null);chan=[];i=0;show('landing')}
+$('restart1').onclick=reset;$('restart2').onclick=reset;
+$('start').onclick=()=>{ans=Array(NQ).fill(null);chan=[];i=0;save();if(on)audioOn();show('game');render()};
+
+
+let partyT=null;
+function finish(){
+  save();
+  const nm=$('nm').value.trim();
+  $('partyP').textContent=`תודה שמילאת את השאלון${nm?', '+nm:''}! ${NQ} שאלות, 8 תחנות, ועשית את זה. עכשיו בוא/י נראה איפה העסק שלך עומד.`;
+  $('snd').classList.add('hide');$('party').classList.remove('hide');
+  musicFade(2.5);sfx('final');rain(70);
+  $('toRes').focus({preventScroll:true});
+  partyT=setTimeout(closeParty,8000);
+}
+function closeParty(){clearTimeout(partyT);if($('party').classList.contains('hide'))return;$('party').classList.add('hide');results();rain(30)}
+$('toRes').onclick=closeParty;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeParty()});
+
+function results(){
+  show('result');const rs=$('result');rs.classList.remove('in');void rs.offsetWidth;rs.classList.add('in');
+  const cs=CATS.map((c,ci)=>({n:c.n,tip:c.tip,p:Math.round(catScore(ci)*100)}));
+  const total=Math.round(cs.reduce((a,c)=>a+c.p,0)/cs.length);
+  const L=LV.filter(l=>total>=l[0]).pop();
+  const nm=$('nm').value.trim(),biz=$('biz').value.trim();
+  $('rYme').innerHTML=yme(total>=55?'cheer':'smile');
+  $('rBub').textContent=`${nm?nm+', ':''}הנה התוצאה! זו לא תעודה, זו מפה. ומפה טובה מראה מאיפה הכי שווה להתחיל.`;
+  $('lvlN').textContent='הדירוג שלך: '+L[1];$('lvlT').textContent=L[2];$('lvlD').textContent=L[3];
+  let n=0;const tick=setInterval(()=>{n=Math.min(total,n+2);$('score').textContent=n;if(n>=total)clearInterval(tick)},20);
+  const col=p=>p>=67?'#8fd3a0':p>=40?'#f0b429':'#ec6a4c';
+  $('rows').innerHTML=cs.map(c=>`<div class="row"><span>${esc(c.n)}</span><div class="t" role="img" aria-label="${esc(c.n)} ${c.p} אחוז"><b style="width:0;background-color:${col(c.p)}" data-w="${c.p}"></b></div><span>${c.p}%</span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.row b').forEach(b=>b.style.width=Math.max(b.dataset.w,3)+'%')));
+  const sorted=cs.slice().sort((a,b)=>b.p-a.p);
+  $('strong').innerHTML=sorted.slice(0,2).map(c=>`<li><b>${esc(c.n)} · ${c.p}%</b>זו תחנה שאפשר להישען עליה.</li>`).join('');
+  $('weak').innerHTML=sorted.slice(-3).reverse().map(c=>`<li><b>${esc(c.n)} · ${c.p}%</b>${esc(c.tip)}</li>`).join('');
+  const ch=chan.map(k=>CHANNELS[k]).join(', ');
+  const txt=`היי יחיאל, ${nm?'כאן '+nm+'. ':''}שיחקתי במשחק "מסע מ-A ל-B" עם ימי${biz?' (העסק שלי: '+biz+')':''}.\nהציון שלי: ${total}/100 – ${L[1]}: ${L[2]}\n\n${cs.map(c=>`${c.n}: ${c.p}%`).join('\n')}${ch?'\n\nאיפה אני מפרסם/ת היום: '+ch:''}\n\nאשמח לדבר על הצעד הבא.`;
+  $('waMe').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`;
+  $('waShare').href=`https://wa.me/?text=${encodeURIComponent('גם לבעל/ת עסק מותר לשחק קצת! משחק קומיקס של 5 דקות שמראה איפה העסק שלך עומד היום: '+(SHARE_URL||location.href))}`;
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('copy').textContent='הועתק!'}catch(e){$('copy').textContent='לא הצלחתי להעתיק'}};
+  $('lvlT').focus({preventScroll:true});
+}
+
+try{['a2bGame','a2bGame2','a2bGame3','a2bGame4'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+
+}
+</script>
+</body>
+</html>
